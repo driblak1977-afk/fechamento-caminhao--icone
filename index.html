@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LV Transporte</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f4f6;color:#111}
+/* ANTI-PISCAR: zero hover, zero transição, zero animação */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*,*:hover,*:active,*:focus{transition:none!important;animation:none!important;transform:none!important;filter:none!important;box-shadow:none!important;outline:none}
+button,input,select{transition:none!important}
+button:hover,input:hover,select:hover,.card:hover,.tab:hover{background-color:inherit}
+.btn-w:hover{background:#fff}.btn-y:hover{background:#facc15}.btn-b:hover{background:#2563eb}.btn-g:hover{background:#16a34a}.tab:hover{background:#e5e7eb}.tab.on:hover{background:#16a34a}
+header{background:#16a34a;color:#fff;text-align:center;padding:16px}
+header b{font-size:24px}header span{font-size:13px}
+.top{max-width:900px;margin:12px auto;padding:0 12px}
+.btn{display:block;width:100%;padding:13px;border-radius:10px;border:none;font-weight:900;font-size:16px;margin:8px 0;cursor:pointer;color:#111}
+.btn-w{background:#fff;border:1px solid #ddd}.btn-y{background:#facc15}.btn-b{background:#2563eb;color:#fff}.btn-g{background:#16a34a;color:#fff}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 1px 4px #0001}
+.card b{font-size:20px}.red{color:#dc2626}.green{color:#16a34a}
+.tabs{display:flex;gap:8px}.tab{flex:1;padding:12px;border-radius:10px;border:1px solid #ddd;background:#e5e7eb;font-weight:800}
+.tab.on{background:#16a34a;color:#fff}
+label{font-weight:700;font-size:14px;display:block;margin-top:10px}
+input,select{width:100%;padding:12px;margin-top:4px;border-radius:8px;border:1px solid #ccc;background:#fff;color:#111;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lucro{background:#fff;border-radius:10px;padding:12px;margin-top:12px;text-align:center;font-weight:800}
+.exemplo{background:#111;color:#fff;text-align:center;padding:12px;border-radius:10px;margin-top:10px;font-weight:700}
+.hist{white-space:pre-wrap;background:#fff;padding:12px;border-radius:10px;margin-top:10px}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style></head><body>
+<header><b>LV Transporte</b><br><span>KM • Diesel • Pedágio • Ajudante • Lucro</span></header>
+<div class="top">
+<button class="btn btn-w">📱 INSTALAR NO CELULAR</button>
+<button class="btn btn-y">🖼️ TROCAR FOTO DO TOPO</button>
+<div class="cards">
+<div class="card">Receita Frete<br><b>R$ <span id="rec">0,00</span></b><br>Viagens <span id="vRec">0</span></div>
+<div class="card">Total Gastos<br><b class="red">R$ <span id="gas">0,00</span></b><br>Qtd Entregas <span id="qEnt">0</span></div>
+<div class="card">Lucro Líquido<br><b class="green">R$ <span id="luc">0,00</span></b><br>Qtd Coletas <span id="qCol">0</span></div>
+</div>
+<div class="cards" style="margin-top:10px">
+<div class="card">Viagens Entrega<br><b id="vEnt">0</b></div>
+<div class="card">Viagens Coleta<br><b id="vCol">0</b></div>
+<div class="card">Alimentação<br><b>R$ <span id="alim">0,00</span></b></div>
+</div>
+<button class="btn btn-b">📄 GERAR PDF PARA COMPARTILHAR</button>
+<div class="tabs"><button class="tab on" onclick="aba(0,this)">Nova Viagem</button><button class="tab" onclick="aba(1,this)">Histórico</button><button class="tab" onclick="aba(2,this)">Fechamento do Mês</button></div>
+
+<div id="p0">
+<label>Data</label><input type="date" id="data" value="2026-11-28">
+<label>Tipo</label><div class="tabs"><button class="tab on" id="tE" onclick="tipo('ENTREGA')">ENTREGA</button><button class="tab" id="tC" onclick="tipo('COLETA')">COLETA</button></div>
+<label>Cliente</label><input id="cliente" placeholder="Nome do cliente">
+<label>Placa</label><input id="placa" placeholder="Placa">
+<div class="row"><div><label>Origem</label><input id="origem" value=""></div><div><label>Destino</label><input id="destino" value=""></div></div>
+<div class="row"><div><label>KM</label><input id="km" type="number" value="0"></div><div><label>Valor Frete R$</label><input id="frete" type="number" value="0"></div></div>
+<div class="row"><div><label>Qtd Entregas</label><input id="qe" type="number" value="0"></div><div><label>Qtd Coletas</label><input id="qc" type="number" value="0"></div></div>
+<h3>Gastos</h3>
+<div class="row"><div><label>Diesel R$</label><input class="g" id="diesel" type="number" value="0"></div><div><label>Pedágio R$</label><input class="g" id="pedagio" type="number" value="0"></div></div>
+<div class="row"><div><label>Ajudante R$</label><input class="g" id="ajud" type="number" value="0"></div><div><label>Motorista R$</label><input class="g" id="mot" type="number" value="0"></div></div>
+<div class="row"><div><label>Alimentação R$</label><input class="g" id="alim2" type="number" value="0"></div><div><label>Manutenção / Outros R$</label><input class="g" id="manut" type="number" value="0"></div></div>
+<div class="lucro">Lucro dessa viagem vai ser: R$ <span id="lucViagem">0,00</span></div>
+<button class="btn btn-g" onclick="salvar()">SALVAR TUDO DE UMA VEZ</button>
+</div>
+<div id="p1" style="display:none"><div class="hist" id="hist">Nenhuma viagem ainda.</div><button class="btn btn-y" onclick="limpar()">LIMPAR HISTÓRICO</button></div>
+<div id="p2" style="display:none"><div class="hist" id="fecha">Fechamento do mês: adicione viagens para ver o total.</div></div>
+</div>
+<script>
+let tipoSel='ENTREGA', viagens=[];
+function tipo(t){tipoSel=t;document.getElementById('tE').className='tab'+(t=='ENTREGA'?' on':'');document.getElementById('tC').className='tab'+(t=='COLETA'?' on':'')}
+function aba(n,el){document.querySelectorAll('.top > .tabs .tab').forEach(b=>b.classList.remove('on'));el.classList.add('on');[0,1,2].forEach(i=>document.getElementById('p'+i).style.display=i==n?'block':'none')}
+function calc(){let f=Number(document.getElementById('frete').value||0);let g=['diesel','pedagio','ajud','mot','alim2','manut'].reduce((s,id)=>s+Number(document.getElementById(id).value||0),0);document.getElementById('lucViagem').innerText=(f-g).toFixed(2).replace('.',',');return {f,g,lucro:f-g}}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{calc()}));
+function atualiza(){let rec=viagens.reduce((s,v)=>s+v.f,0),gas=viagens.reduce((s,v)=>s+v.g,0);document.getElementById('rec').innerText=rec.toFixed(2).replace('.',',');document.getElementById('gas').innerText=gas.toFixed(2).replace('.',',');document.getElementById('luc').innerText=(rec-gas).toFixed(2).replace('.',',');document.getElementById('vRec').innerText=viagens.length;document.getElementById('qEnt').innerText=viagens.reduce((s,v)=>s+v.qe,0);document.getElementById('qCol').innerText=viagens.reduce((s,v)=>s+v.qc,0);document.getElementById('vEnt').innerText=viagens.filter(v=>v.tipo=='ENTREGA').length;document.getElementById('vCol').innerText=viagens.filter(v=>v.tipo=='COLETA').length;document.getElementById('alim').innerText=viagens.reduce((s,v)=>s+v.alim,0).toFixed(2).replace('.',',');document.getElementById('hist').innerText=viagens.length?viagens.map(v=>`${v.data} - ${v.tipo} - ${v.cliente} - ${v.origem} → ${v.destino} - Frete R$ ${v.f.toFixed(2)} - Lucro R$ ${v.lucro.toFixed(2)}`).join('\n'): 'Nenhuma viagem ainda.';document.getElementById('fecha').innerText=`Fechamento do mês\nViagens: ${viagens.length}\nReceita: R$ ${rec.toFixed(2)}\nGastos: R$ ${gas.toFixed(2)}\nLucro: R$ ${(rec-gas).toFixed(2)}`}
+function salvar(){let c=calc();let v={data:document.getElementById('data').value,tipo:tipoSel,cliente:document.getElementById('cliente').value||'Sem cliente',origem:document.getElementById('origem').value,destino:document.getElementById('destino').value,f:c.f,g:c.g,lucro:c.lucro,qe:Number(document.getElementById('qe').value||0),qc:Number(document.getElementById('qc').value||0),alim:Number(document.getElementById('alim2').value||0)};viagens.push(v);atualiza();alert('Viagem salva! Lucro R$ '+c.lucro.toFixed(2))}
+function limpar(){viagens=[];atualiza()}
+calc();atualiza();
+</script></body></html>
